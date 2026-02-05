@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Slide Experimental</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a0a;
+    color: #eaeaea;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* BOTÃO INICIAL */
+.start-screen {
+    position: fixed;
+    inset: 0;
+    background: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.start-screen button {
+    padding: 14px 28px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* SLIDES */
+.slide {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+    transform: translateY(100%);
+    transition: transform 0.9s ease;
+}
+
+.slide.active {
+    transform: translateY(0);
+}
+
+.slide.up {
+    transform: translateY(-100%);
+}
+
+h1 {
+    font-size: 2.6em;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 1.2em;
+    max-width: 720px;
+    line-height: 1.6;
+}
+
+/* IMAGEM */
+.face-container {
+    width: 360px;
+}
+
+.face-container img {
+    width: 100%;
+    filter: grayscale(100%) contrast(1.1);
+}
+
+/* FINAL */
+.end button {
+    margin-top: 25px;
+    padding: 10px 22px;
+    font-size: 16px;
+}
+
+.watermark {
+    margin-top: 40px;
+    opacity: 0.4;
+}
+</style>
+</head>
+
+<body>
+
+<div class="start-screen" id="startScreen">
+    <button onclick="startPresentation()">Iniciar apresentação</button>
+</div>
+
+<audio id="ambient" loop>
+    <source src="ambiente.mp3" type="audio/mpeg">
+</audio>
+
+<div class="slide active">
+    <div>
+        <h1>Olhos Brancos</h1>
+        <p>Quando o olhar permanece aberto, mas não responde.</p>
+    </div>
+</div>
+
+<div class="slide">
+    <div>
+        <h1>Estranheza</h1>
+        <p>O rosto continua humano, mas o contato desaparece.</p>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="face-container">
+        <img src="rosto.jpg">
+    </div>
+</div>
+
+<div class="slide">
+    <div>
+        <h1>Fim!</h1>
+        <p>Fim! Agradecemos por assistir este belíssimo SLIDE</p>
+        <button onclick="restart()">Reproduzir tudo de novo</button>
+        <div class="watermark">Feita por Jaofn7</div>
+    </div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const audio = document.getElementById('ambient');
+const startScreen = document.getElementById('startScreen');
+
+let current = 0;
+let interval;
+
+function startPresentation() {
+    startScreen.style.display = 'none';
+    audio.volume = 0.3;
+    audio.play();
+    startSlides();
+}
+
+function startSlides() {
+    interval = setInterval(() => {
+        slides[current].classList.add('up');
+        current++;
+
+        if (current >= slides.length) {
+            clearInterval(interval);
+            return;
+        }
+
+        slides[current].classList.add('active');
+    }, 2600);
+}
+
+function restart() {
+    slides.forEach(slide => {
+        slide.classList.remove('active', 'up');
+    });
+    current = 0;
+    slides[0].classList.add('active');
+    startSlides();
+}
+</script>
+
+</body>
+</html>
